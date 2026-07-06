@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiSense AI</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111827;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+}
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+}
+
+.features{
+padding:70px 10%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:12px;
+}
+
+.card h2{
+margin-bottom:15px;
+color:#38bdf8;
+}
+
+.dashboard{
+padding:70px;
+text-align:center;
+}
+
+.counter{
+font-size:70px;
+color:#22c55e;
+margin:20px;
+}
+
+.room{
+width:400px;
+height:250px;
+margin:auto;
+background:#334155;
+border-radius:15px;
+position:relative;
+}
+
+.person{
+width:18px;
+height:18px;
+background:red;
+border-radius:50%;
+position:absolute;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:#111827;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">WiSense AI</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Features</a>
+<a href="#">Dashboard</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>Camera-Free Indoor Tracking</h1>
+
+<p>
+Monitor occupancy and movement using Wi-Fi sensing technology.
+Track people without cameras while protecting privacy.
+</p>
+
+<button onclick="simulate()">Demo</button>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+<h2>People Counting</h2>
+<p>Estimate how many people are inside a room.</p>
+</div>
+
+<div class="card">
+<h2>Location Tracking</h2>
+<p>Visualize approximate positions using Wi-Fi signal changes.</p>
+</div>
+
+<div class="card">
+<h2>Privacy First</h2>
+<p>No cameras. No facial recognition. Only wireless signal analysis.</p>
+</div>
+
+</section>
+
+<section class="dashboard">
+
+<h1>Live Dashboard</h1>
+
+<div class="counter" id="count">0</div>
+
+<div class="room" id="room"></div>
+
+</section>
+
+<footer>
+
+© 2026 WiSense AI
+
+</footer>
+
+<script>
+
+function simulate(){
+
+let people=Math.floor(Math.random()*8)+1;
+
+document.getElementById("count").innerHTML=people;
+
+let room=document.getElementById("room");
+
+room.innerHTML="";
+
+for(let i=0;i<people;i++){
+
+let p=document.createElement("div");
+
+p.className="person";
+
+p.style.left=Math.random()*360+"px";
+
+p.style.top=Math.random()*210+"px";
+
+room.appendChild(p);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
